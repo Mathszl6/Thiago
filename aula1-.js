@@ -154,4 +154,6 @@ for(let i = 0; i < transSP.passageiros.length; i++)
     console.log(transSP.passageiros[i].getNome)
 
 
-    pessoa.limparHistorico(joao)
+pessoa.limparHistorico(joao)
+console.log(joao);
+console.log(maria);
