@@ -28,6 +28,7 @@ class pessoa {
     static nome;
     #din;
     historico = []
+    static pessoas = []
 
     get dinheiro() {
         return this.#din
@@ -44,6 +45,7 @@ class pessoa {
     constructor(nome, dinheiro) {
         pessoa.nome = nome
         this.#din = dinheiro
+        pessoa.pessoas.push(this)
     }
 
     static limparHistorico(p)
@@ -51,6 +53,12 @@ class pessoa {
         //Exercício - criar o limpar historico
         console.log(p.historico.length + " itens apagados");
         p.historico = []
+    }
+
+    // Limpar todos
+    static limparHistoricoAll(){
+        console.log("Chupa");
+        pessoa.pessoas.forEach(p=> p.historico = [])
     }
 }
 
@@ -153,7 +161,21 @@ for(let i = 0; i < transLagoas.passageiros.length; i++)
 for(let i = 0; i < transSP.passageiros.length; i++)
     console.log(transSP.passageiros[i].getNome)
 
+let ze = new pessoa("Jose", 10)
+ze.dinheiro += 10;
+ze.dinheiro -= 2;
+console.log(ze);
 
-pessoa.limparHistorico(joao)
+
+
+
+// pessoa.limparHistorico(joao)
+console.log(joao);
+// pessoa.limparHistorico(maria)
+console.log(maria);
+
+
+pessoa.limparHistoricoAll()
 console.log(joao);
 console.log(maria);
+console.log(ze);
